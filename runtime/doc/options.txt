@@ -1452,10 +1452,11 @@ A jump table for the options with a short description can be found at |Q_op|.
 	This option should be set before editing a binary file.  You can also
 	use the |-b| Vim argument.  When this option is switched on a few
 	options will be changed (also when it already was on):
-		'textwidth'  will be set to 0
-		'wrapmargin' will be set to 0
-		'modeline'   will be off
-		'expandtab'  will be off
+		'textwidth'      will be set to 0
+		'wrapmargin'     will be set to 0
+		'modeline'       will be off
+		'expandtab'      will be off
+		'expandtabalign' will be off
 	Also, 'fileformat' and 'fileformats' options will not be used, the
 	file is read and written like 'fileformat' was "unix" (a single <NL>
 	separates lines).
@@ -2102,6 +2103,8 @@ A jump table for the options with a short description can be found at |Q_op|.
 					this also disables |modifyOtherKeys|
 					and |xterm-bracketed-paste|
 	'expandtab'	+ off		tabs not expanded to spaces
+	'expandtabalign'+ off		non-leading tabs not expanded to
+						spaces
 	'fileformats'	& ""		no automatic file format detection,
 			  "dos,unix"	except for MS-Windows
 	'formatexpr'	+ ""		use 'formatprg' for auto-formatting
@@ -3665,6 +3668,17 @@ A jump table for the options with a short description can be found at |Q_op|.
 	<Tab>.  Spaces are used in indents with the '>' and '<' commands and
 	when 'autoindent' is on.  To insert a real tab when 'expandtab' is
 	on, use CTRL-V<Tab>.  See also |:retab| and |ins-expandtab|.
+	This option is reset when the 'paste' option is set and restored when
+	the 'paste' option is reset.
+	NOTE: This option is reset when 'compatible' is set.
+
+		     *'expandtabalign'* *'eta'* *'noexpandtabalign'* *'noeta'*
+'expandtabalign' 'eta'	boolean (default off)
+			local to buffer
+	In Insert mode: Indent with tabs and use the appropriate number of
+	spaces to insert a nonleading <Tab>. Tabs are used in indents with '>'
+	and '<' commands and when 'autoindent' is on. Has no effect when
+	'expandtab' is set.
 	This option is reset when the 'paste' option is set and restored when
 	the 'paste' option is reset.
 	NOTE: This option is reset when 'compatible' is set.
@@ -6220,6 +6234,7 @@ A jump table for the options with a short description can be found at |Q_op|.
 		'cindent'
 		'commentstring'
 		'expandtab'
+		'expandtabalign'
 		'filetype'
 		'foldcolumn'
 		'foldenable'
@@ -6685,6 +6700,7 @@ A jump table for the options with a short description can be found at |Q_op|.
 		- abbreviations are disabled
 		- 'autoindent' is reset
 		- 'expandtab' is reset
+		- 'expandtabalign' is reset
 		- 'hkmap' is reset
 		- 'revins' is reset
 		- 'ruler' is reset

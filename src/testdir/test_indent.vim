@@ -384,4 +384,21 @@ func Test_mouse_shape_indent_norm_with_gq()
   call delete('Xmouseshapes')
 endfunc
 
+func Test_epxandtabalign()
+  new
+  setlocal noet eta sw=4 ts=4 sts=4
+  call feedkeys("A\t\thello\tworld", 'xt')
+  call assert_equal("\t\thello   world", getline(1))
+  "mixed tabs and spaces with smarttab
+  setlocal sw=3 smarttab
+  call feedkeys("A\n\t\thello\t\tworld", 'xt')
+  call assert_equal("\t  hello     world", getline(2))
+  "no effect with expandtab
+  setlocal et eta sw=4 ts=4 sts=4
+  call feedkeys("A\n\t\thello\tworld", 'xt')
+  call assert_equal("        hello   world", getline(3))
+  bw!
+endfunc
+
+
 " vim: shiftwidth=2 sts=2 expandtab

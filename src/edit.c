@@ -5126,6 +5126,7 @@ ins_tab(void)
      */
     if (!curbuf->b_p_et
 #ifdef FEAT_VARTABS
+	    && !(curbuf->b_p_eta && !ind)
 	    && !(p_sta && ind
 		// These five lines mean 'tabstop' != 'shiftwidth'
 		&& ((tabstop_count(curbuf->b_p_vts_array) > 1)
@@ -5192,14 +5193,17 @@ ins_tab(void)
     }
 
     /*
-     * When 'expandtab' not set: Replace spaces by TABs where possible.
+     * When 'expandtab' not set: Replace spaces by TABs where possible or only
+     * in alignment (non-indent) region if 'expandtabalign' is set.
      */
 #ifdef FEAT_VARTABS
-    if (!curbuf->b_p_et && (tabstop_count(curbuf->b_p_vsts_array) > 0
+    if (!curbuf->b_p_et && !(curbuf->b_p_eta && !ind)
+    	    && (tabstop_count(curbuf->b_p_vsts_array) > 0
 			    || get_sts_value() > 0
 			    || (p_sta && ind)))
 #else
-    if (!curbuf->b_p_et && (get_sts_value() || (p_sta && ind)))
+    if (!curbuf->b_p_et && !(curbuf->b_p_eta && !ind)
+    	    && (get_sts_value() || (p_sta && ind)))
 #endif
     {
 	char_u		*ptr;

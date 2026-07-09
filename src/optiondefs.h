@@ -71,6 +71,7 @@
 #define PV_FIXEOL	OPT_BUF(BV_FIXEOL)
 #define PV_EP		OPT_BOTH(OPT_BUF(BV_EP))
 #define PV_ET		OPT_BUF(BV_ET)
+#define PV_ETA		OPT_BUF(BV_ETA)
 #define PV_FENC		OPT_BUF(BV_FENC)
 #if defined(FEAT_BEVAL) && defined(FEAT_EVAL)
 # define PV_BEXPR	OPT_BOTH(OPT_BUF(BV_BEXPR))
@@ -259,6 +260,7 @@ typedef enum
 
 // Saved values for when 'bin' is set.
 static int	p_et_nobin;
+static int	p_eta_nobin;
 static int	p_ml_nobin;
 static long	p_tw_nobin;
 static long	p_wm_nobin;
@@ -266,6 +268,7 @@ static long	p_wm_nobin;
 // Saved values for when 'paste' is set
 static int	p_ai_nopaste;
 static int	p_et_nopaste;
+static int	p_eta_nopaste;
 static long	p_sts_nopaste;
 static long	p_tw_nopaste;
 static long	p_wm_nopaste;
@@ -977,6 +980,9 @@ static struct vimoption options[] =
 			    {(char_u *)"", (char_u *)0L} SCTX_INIT},
     {"expandtab",   "et",   P_BOOL|P_VI_DEF|P_VIM,
 			    (char_u *)&p_et, PV_ET, NULL, NULL,
+			    {(char_u *)FALSE, (char_u *)0L} SCTX_INIT},
+    {"expandtabalign", "eta",	P_BOOL|P_VI_DEF|P_VIM,
+			    (char_u *)&p_eta, PV_ETA, NULL, NULL,
 			    {(char_u *)FALSE, (char_u *)0L} SCTX_INIT},
     {"exrc",	    "ex",   P_BOOL|P_VI_DEF|P_SECURE,
 			    (char_u *)&p_exrc, PV_NONE, NULL, NULL,

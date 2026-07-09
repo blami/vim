@@ -614,6 +614,7 @@ EXTERN int	p_eol;		// 'endofline'
 EXTERN int	p_ek;		// 'esckeys'
 EXTERN char_u	*p_ei;		// 'eventignore'
 EXTERN int	p_et;		// 'expandtab'
+EXTERN int	p_eta;		// 'expantabalign'
 EXTERN int	p_exrc;		// 'exrc'
 EXTERN char_u	*p_fenc;	// 'fileencoding'
 EXTERN char_u	*p_fencs;	// 'fileencodings'
@@ -1223,6 +1224,7 @@ enum
     , BV_FIXEOL
     , BV_EP
     , BV_ET
+    , BV_ETA
     , BV_FENC
     , BV_FP
 #ifdef FEAT_EVAL
